@@ -18,7 +18,7 @@ const HomePage = () => {
   )
 
   const [activeContactId, setActiveContactId] = useState(null)
-  const [showOnlyOnline, setShowOnlyOnline] = useState(false)
+  const [showOnlyOnline] = useState(false)
 
   const activeContact = useMemo(
     () => contacts.find((c) => c.id === activeContactId) ?? null,
@@ -30,10 +30,7 @@ const HomePage = () => {
     [contacts]
   )
 
-  const visibleContacts = useMemo(() => {
-    if (!showOnlyOnline) return contacts
-    return onlineContacts
-  }, [contacts, onlineContacts, showOnlyOnline])
+
 
   useEffect(() => {
     if (!showOnlyOnline) return

@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react'
+
 import Navbar from './components/Navbar'
+
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import SignUpPage from './pages/SignUpPage'
@@ -11,7 +13,7 @@ import { Loader } from 'lucide-react'
 import { Toaster } from 'react-hot-toast'
 
 const App = () => {
-  const { checkAuth, authUser, isCheckingAuth  } = useAuthStore();
+  const { checkAuth, authUser, isCheckingAuth } = useAuthStore();
 
   useEffect(() => {
     checkAuth();
