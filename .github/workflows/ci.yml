@@ -1,0 +1,35 @@
+name: build-and-lint
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+# define job / jobs to run when triggered
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+      - name: Lint Backend
+        working-directory: backend
+        run: npm run lint
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Lint Frontend
+        working-directory: frontend
+        run: npm run lint
+      - name: Build Backend Image
+        run: docker build -t chat-backend ./backend
+      - name: Build Frontend Image
+        run: docker build -t chat-frontend ./frontend
