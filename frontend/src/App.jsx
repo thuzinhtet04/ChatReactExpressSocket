@@ -14,7 +14,6 @@ import { Toaster } from 'react-hot-toast'
 
 const App = () => {
   const { checkAuth, authUser, isCheckingAuth } = useAuthStore();
-  const failEslint = null;
 
   useEffect(() => {
     checkAuth();
